@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .hero-bg { background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1600'); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <section class="hero-bg bg-cover bg-center h-96 flex flex-col items-center justify-center text-white text-center px-4">
+    <h1 class="text-4xl font-bold drop-shadow-lg">Siti & Budi</h1>
+    <p class="text-lg mt-2 drop-shadow-lg">10 Agustus Maret 2026 • Labuan Bajo</p>
+  </section>
+
+  <section class="max-w-3xl mx-auto p-6 mt-10 bg-white rounded-2xl shadow">
+    <h2 class="text-2xl font-semibold text-center">Hitung Mundur</h2>
+    <div id="countdown" class="grid grid-cols-4 text-center mt-6 text-xl font-bold"></div>
+  </section>
+
+  <section class="max-w-3xl mx-auto p-6 mt-6 bg-white rounded-2xl shadow">
+    <h2 class="text-2xl font-semibold text-center">Detail Acara</h2>
+    <p class="mt-4 text-center">Gedung Serba Guna Labuan Bajo<br/>Dresscode: Kebaya & Batik</p>
+    <div class="text-center mt-4">
+      <a href="https://maps.google.com?q=-8.4963,119.8896" target="_blank" class="px-4 py-2 bg-pink-600 text-white rounded-xl">Lihat Lokasi</a>
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto p-6 mt-6 bg-white rounded-2xl shadow">
+    <h2 class="text-2xl font-semibold text-center">Galeri</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200" class="rounded-xl shadow" />
+      <img src="https://images.unsplash.com/photo-1520975911594-8d2b7f8b7f93?w=1200" class="rounded-xl shadow" />
+      <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?w=1200" class="rounded-xl shadow" />
+    </div>
+  </section>
+
+  <section class="max-w-3xl mx-auto p-6 mt-6 bg-white rounded-2xl shadow">
+    <h2 class="text-2xl font-semibold text-center">RSVP</h2>
+    <form class="mt-6 space-y-4" action="mailto:your-email@example.com" method="GET">
+      <input name="subject" value="RSVP Undangan" type="hidden" />
+      <input name="Nama" placeholder="Nama Anda" class="w-full p-3 rounded-xl border" required />
+      <select name="Kehadiran" class="w-full p-3 rounded-xl border">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+      </select>
+      <textarea name="Catatan" placeholder="Catatan" class="w-full p-3 rounded-xl border"></textarea>
+      <button class="px-4 py-2 bg-pink-600 text-white rounded-xl w-full">Kirim RSVP</button>
+    </form>
+    <a href="https://wa.me/6281234567890?text=Saya%20ingin%20konfirmasi%20RSVP" class="block mt-4 text-center px-4 py-2 border border-pink-600 text-pink-600 rounded-xl">Konfirmasi via WhatsApp</a>
+  </section>
+
+  <footer class="text-center text-sm text-gray-500 mt-10 pb-10">Dengan hormat, Keluarga Siti & Budi</footer>
+
+  <script>
+    const eventDate = new Date("2026-08-10T10:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      let diff = eventDate - now;
+      let d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      let m = Math.floor((diff / (1000 * 60)) % 60);
+      let s = Math.floor((diff / 1000) % 60);
+      document.getElementById('countdown').innerHTML = `
+        <div>${d}<br/><span class='text-sm font-normal'>Hari</span></div>
+        <div>${h}<br/><span class='text-sm font-normal'>Jam</span></div>
+        <div>${m}<br/><span class='text-sm font-normal'>Menit</span></div>
+        <div>${s}<br/><span class='text-sm font-normal'>Detik</span></div>`;
+    }, 1000);
+  </script>
+</body>
+</html>
